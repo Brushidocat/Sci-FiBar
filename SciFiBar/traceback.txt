@@ -1,0 +1,30 @@
+﻿I'm sorry, but an uncaught exception occurred.
+
+While running game code:
+  File "game/ScriptManager/script.rpy", line 653, in script
+    $ tobystats.affection += 20
+  File "game/ScriptManager/script.rpy", line 653, in <module>
+    $ tobystats.affection += 20
+      ^^^^^^^^^                
+NameError: name 'tobystats' is not defined. Did you mean: 'tobyStats'?
+
+-- Full Traceback ------------------------------------------------------------
+
+Traceback (most recent call last):
+  File "game/ScriptManager/script.rpy", line 653, in script
+    $ tobystats.affection += 20
+  File "renpy/ast.py", line 1193, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1276, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/ScriptManager/script.rpy", line 653, in <module>
+    $ tobystats.affection += 20
+      ^^^^^^^^^                
+NameError: name 'tobystats' is not defined. Did you mean: 'tobyStats'?
+
+Windows-11-10.0.26200-SP0 AMD64
+Ren'Py 8.5.4.26092102+nightly
+Sci-FiBar 0.01
+Mon Nov 30 11:20:17 2026
