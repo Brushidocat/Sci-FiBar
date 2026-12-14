@@ -809,10 +809,13 @@ label Continue1:
         "The anger left his voice."
         mystery "Thought that old coot'd died by now. Or moved out in the night. Never saw him leave."
         "It doesn't sound like he's talking to you anymore. When he speaks again, his voice gets a little quiet."
-        mystery "If you're talking to me, that's mean you need something, right?"
+        mystery "So whaddya need?"
         menu: 
             "Can you turn on the lights?" if triedSteps: 
-                ""
+                mystery "The lights?"
+            "Nothing for right now.":
+                mystery "Talker, then."
+                mystery "I ain't going anywhere."
     label doorConvo_Success: 
         mystery "Right, the lights in the basement are off, yeah?"
         mystery "I'll help you out."
@@ -842,9 +845,9 @@ label Continue1:
                 mystery "Look, are you going to do it or not?"
                 jump check 
             "Why can't you do it?" if not nolegs: 
-                mystery "I don't have legs. Don't ask."
+                mystery "Because my prosthetics are basically for show at this point."
                 "He says it so bluntly it stops you short."
-                mystery "I can't climb down stairs. And the lift's shot. My prosthetics are basically for show at this point."
+                mystery "I can't climb down stairs. And the lift's shot."
                 mystery "Why did you think I ain't opening the door?"
                 "There's not much you can do to respond to that."
                 mystery "Let's move on."
@@ -925,8 +928,9 @@ label Continue1:
         "You could go in. The man might be ill, in danger, or worse."
         "You know the old stories, about old people dying in their homes without any intervention. They rot for days until someone finds them."
         "But going in could also cost you your job. And for what?"
-        "Not to mention there's bound to be other people that can help. That security guard for one. Even if he can't get down, maybe he can call someone who can."
+        "Not to mention there's bound to be other people that can help. That security guard for one. Even if he can't get down here, maybe he can call someone who can."
         "But..."
+        default callservices = False 
         menu bigdamndescision: 
             "Knock on the door.": 
                 "{i}Thock Thock Thock.{/i} The door swings slightly wider under your knuckles."
@@ -936,10 +940,12 @@ label Continue1:
                 jump insideApartment
             "Leave.": 
                 "Maybe you can go and get the security guy to check on him." 
-                "You turn around."
-            "Call emergency services.": 
+                "You tear your eyes away from the blue light and turn around slowly. Sure, you feel bad, but your job was on the line too. Maybe he was simply out and the security guard didn't see him."
+            "Call emergency services." if not callservices: 
                 "You pull out your scanner. It has, thankfully, a function to call, but only for very specific numbers."
-                "...There's no service down here."
+                "You quickly dial 999 and wait."
+                "...Nothing. Not even a dialtone. Weird."
+                $ callservices = True 
                 jump bigdamndescision
 
     label insideApartment: 
