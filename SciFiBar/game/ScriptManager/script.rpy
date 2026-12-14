@@ -148,14 +148,17 @@ label start:
                 mystery "Yes. That is what I meant."
                 "Oh dear."
                 mystery "N-not that a morning job isn't bad either!" 
-                show warehouse with vpunch 
+                show benjy default with vpunch 
                 mystery "I've-I've had plenty of morning jobs! And night jobs! I love jobs! But this is the best one!" 
-                show warehouse with hpunch 
+                show benjy default with hpunch 
                 mystery "I am on this job!" 
-                show warehouse with vpunch 
+                show benjy default with vpunch 
                 mystery "I promise I won't blow it!" 
-                show warehouse with hpunch 
+                show benjy default with hpunch 
+                "Before you could calm him down, he shouts-perhaps unintentionally."
+                show benjy default with hpunch 
                 mystery "No blowing on the job!"
+                "He says it loudly enough to echo across the corridor. Blow...job...blow...job.."
                 "He immediately claps his hand over his mouth as he realises what he just said."
                 "There are so many jokes you could make right now. And looking at him right now, he seems aware of it too."
                 "He clutches the mop like a crutch and a shield all at once."
@@ -163,7 +166,7 @@ label start:
                 you "Is this your first-uh-job?"
                 mystery "Yes. At least-a job that paid well. I've only ever been able to get part-time. Today's my...first day."
                 "That explains it."
-                mystery "And I just made a se-a se-an inappropriate innuendo in my first meeting."
+                mystery "And I just made a se-a se-an inappropriate innuendo. In front of my senior."
                 mystery "Please don't fire me." 
                 you "I literally can't."
                 mystery "..."
@@ -176,17 +179,19 @@ label start:
                         $ benjyStats.affection += 5
                         you "You didn't do anything wrong." 
                         "He seems to relax slightly."
+                        jump rabbitEnd
                     "You know, I don't mind morning jobs either.":
                         you "Nothing like that to perk you up in the morning."
-                        mystery "Oh, yeah! I used to work at a petshop cleaning up before opening. It was great!"
+                        mystery "Oh, yeah! I used to work at a adoption center cleaning up before opening. It was great!"
                         mystery "Sure, it was tough. I had to be careful not to step on a slugdog pup's tail. You never know what might happen." 
-                        mysery "but greeting the elderly everyday was the besyou were talking about the other kind of jobs weren't you."
+                        mystery "but greeting the animals everyday was the bes-you were talking about the other kind of jobs weren't you."
                         you "..."
                         mystery "..."
                         $ benjyStats.affection += 5
                         $ benjyCorruption += 1 
                         "He turns bright red. Those there's a little embarassed smile on his face as he struggles not to laugh."
                         "He doesn't seem to have calmed down, exactly, but at least he's not on the point of a nervous breakdown."
+                        jump rabbitEnd
             "(Don't bring it up.)":
                 $benjyStats.affection +=5
                 "He takes your silence as a chance to continue talking."
@@ -225,7 +230,7 @@ label start:
 
     label rabbitEnd: 
         "Suddenly, the Bunny's eyes went wide."
-        mystery "Oh no! You haven't clocked in, have you? I'm so sorry for delaying you."
+        mystery "Oh no! You haven't clocked in, have you?"
         mystery "W-wait, did I even introduce myself?"
         mystery "Omigosh-I'm such a klutz!"
         ben "I'm Benjamin! Benjamin Binnuy, but everyone calls me Benjy, pleased to meet you!" 
@@ -247,7 +252,8 @@ label Continue1:
 
     scene warehouse2
 
-    "The warehouse proper was massive, but the feeling of claustrophobia doesn't dissipate. From floor to ceiling were massive shelfs, filled with boxes of all sorts of sizes and shapes. The space between each segment could get so narrow you had to turn sideways."
+    "The warehouse proper was massive, but the feeling of claustrophobia doesn't dissipate. From floor to ceiling were massive shelfs, filled with boxes of all sorts of sizes and shapes."
+    "The space between each segment could get so narrow you had to turn sideways."
     "Above your head were walkways weaved together with conveyor belts, pushing boxes to and fro to their proper places."
 
     "You walk to the scanner bay, where you spot a familiar figure with two cups in his hands and a tail flicking so wildly it looks like a snake."
@@ -339,7 +345,7 @@ label Continue1:
     "Though, as you're working, you hear two voices around the corner. It sounds slightly worried."
 
     "You pause, and catch the faintest glimpse of the security camera above you. Is it...staring at you?"
-
+    default listenin = False
     menu: 
         "Listen in.":
             mystery "...Can't believe Larry's gone."
@@ -354,6 +360,7 @@ label Continue1:
             mystery "Ew, TMI, dude."
             "The voices fade in the distance. A little whirring sound catches your ear, and you look up. The camera is staring right at you."
             "Quickly, you get back to work."
+            $ listenin = True 
         "Don't listen in.":
             "It's none of your business."
             "You walk away from the two whispering voices, and the camera overhead." 
@@ -367,6 +374,15 @@ label Continue1:
     toby "Hey."
 
     "You pause and turn around. Toby was standing in front of you, wearing an expression you'd never seen on him before."
+    if listenin: 
+        show tobyas default with vpunch 
+        toby "Don't eavesdrop on the clock. Do you want management on your ass?"
+        "He looks...angry? Angrier than what you'd expect from such a small thing. His fur is slightly raised." 
+        "But then he seems to catch himself. Or maybe he saw your confused expression."
+        toby "...Sorry, that was a little harsh."
+        toby "Things have been...tense lately. New cameras. New people."
+        toby "It's out of both of our paygrades."
+
 
     toby "Forgot to mention something. Been wanting to congratulate you."
 
@@ -483,19 +499,14 @@ label Continue1:
             if themself == "":
                 "Please try again!"
                 jump pronoun_label_5
-
-    $ They = they.capitalize()
-    $ Them = them.capitalize()
-    $ Their = their.capitalize()
-    $ Theirs = theirs.capitalize()
-    $ Themself = themself.capitalize()
-    "So, just to double check. [They] went to get [their] bike [themself], but it wasn't [theirs], is that correct?"
-    menu doublecheck: 
-        "Yes":
-            interviewer "Good, let's continue."
-        "No.":
-            interviewer "(Sigh) Alright, let's try again."
-            jump pronouns
+    label doublecheck: 
+        "So, just to double check. [they!c] went to get [their] bike [themself], but it wasn't [theirs], is that correct?"
+        menu: 
+            "Yes":
+                interviewer "Good, let's continue."
+            "No.":
+                interviewer "(Sigh) Alright, let's try again."
+                jump pronouns
 
     "(You can change these pronouns later in the preferences tab!)"
 
