@@ -826,7 +826,9 @@ label Continue1:
                 mystery "The lights?"
             "Nothing for right now.":
                 mystery "Talker, then."
-                mystery "I ain't going anywhere."
+                mystery "Damn it, missed a goal for this?"
+                mystery "Well, I ain't going anywhere. Come back when you actually need something."
+                jump groundfloor_seax
     label doorConvo_Success: 
         mystery "Right, the lights in the basement are off, yeah?"
         mystery "I'll help you out."
