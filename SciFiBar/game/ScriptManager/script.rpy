@@ -950,19 +950,41 @@ label Continue1:
                 "..."
                 "No response."
             "Go inside.": 
-                jump insideApartment
+                jump outsideApartment
             "Leave.": 
                 "Maybe you can go and get the security guy to check on him." 
                 "You tear your eyes away from the blue light and turn around slowly. Sure, you feel bad, but your job was on the line too. Maybe he was simply out and the security guard didn't see him."
+                jump outsideApartment
             "Call emergency services." if not callservices: 
                 "You pull out your scanner. It has, thankfully, a function to call, but only for very specific numbers."
                 "You quickly dial 999 and wait."
-                "...Nothing. Not even a dialtone. Weird."
+                "...Nothing. Not even a dialtone. Weird. Maybe it was broken?"
                 $ callservices = True 
                 jump bigdamndescision
 
-    label insideApartment: 
-        ""
+    label outsideApartment: 
+        "{i}A large, heavy shadow moved over the door without a sound. The dark figure is tall, having to bend over the doorframe to avoid hitting it."
+        "{i}Silently, it raised a thick paw to its face to reveal an almost laughably tiny device with a screen. Every few seconds, a pulse would emenante from it's center, revealing a single red dot."
+        "{i}Right now, the dot was small."
+        "{i}Pulse. Pulse. Pulse." 
+        "{i}The target is close." 
+        menu detect: 
+            "Vending Machine":
+                "Pulse...Pulse...Pulse..."
+                "No, wrong direction."
+                jump detect
+            "Check Elevator":
+                "Pulse...Pulse...Pulse..."
+                "Not even close."
+                jump detect
+            "Check Door.":
+                "Tinny voices, and the light is on."
+                "Not the target, though. The shadow stays silent."
+                jump detect
+            "Check Stairs.":
+                "Pulse pulse pulse pulse."
+                "Bingo."
+                
     label EndDemo: 
         scene bridge_demo
         "Heyo! Writer here."
