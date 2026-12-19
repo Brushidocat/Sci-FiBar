@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/ScriptManager/script.rpy", line 232: expected end of line
-    play music deepscan with fade
-                        ^
+File "game/ScriptManager/script.rpy", line 845: expected statement.
+    Test
+         ^
 
-Ren'Py Version: Ren'Py 8.5.4.26092102+nightly
-Mon Nov 30 09:36:06 2026
+Ren'Py Version: Ren'Py 8.5.3.26051504
+Sat Dec 19 15:06:47 2026

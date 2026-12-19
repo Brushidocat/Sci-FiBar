@@ -665,7 +665,7 @@ label Continue1:
     menu: 
         "Wait, Toby-": 
             "He stops."
-            "Then slowly, he turns around."
+            "Then slowly, he turns around expectantly. His ears are immediately angled towards you."
             menu: 
                 "Thanks.": 
                     $ tobyStats.affection += 10
@@ -702,7 +702,7 @@ label Continue1:
 
     "Or ever."
 
-    scene warehouse
+    scene warehouse2
 
     "Beep beep!"
 
@@ -745,7 +745,7 @@ label Continue1:
 
     "The monitor blinks at you, levers and buttons blinking as you drive out from Blubal's car park into Silicon City proper." 
 
-    ## scene 2 skyline. 
+    scene skyline 
 
     "The city skyline is crystal clear as you cross the bridge. Wind rushes past your ears and tugs at the loose folds of your uniform. Your lungs burned cold with every inhale."
 
@@ -754,6 +754,8 @@ label Continue1:
     "Freedom. For a moment. Only a moment."
 
     "Soon the neon sign declaring Seax Avenue caught your eye. Reluctantly, you had to slow down." 
+
+    scene apartmentoutside
     
     "The building itself is a relic. Exposed brick, iron railings. There's grime and cracks trailing down the white walls."
 
@@ -761,11 +763,11 @@ label Continue1:
 
     "Then, shifting your precious package once, you push the door open."
 
+    scene apartmentinside
+
     "The ground floor is empty, grungy, and looks like it's halfway being taken down. Tarps are covering sections of the floor."
     default lightsout_Basement = True
     default triedsteps = False 
-
-    jump EndDemo
 
     label groundfloor_seax: 
         menu:
@@ -788,18 +790,22 @@ label Continue1:
     label posters: 
         "You find posters caking an entire corkboard. There's band posters, ads for brands you don't recognise, and graffiti coating every centimeter."
         "There are only two posters legible right now. One is plain, the other has large red text on it."
-        menu: 
+        menu postercheck: 
             "Check the plain poster":
                 "It's very simple and to the point."
                 "{i}Bar M Opening Tonight, B1-04.{/i}"
+                jump postercheck
             "Check the red poster": 
                 "Someone's scribbled angry red words between the margins."
                 "{i}Demolition Notice"
                 "{i}Due to rising costs, this building has been sold and will be demolished in one month. Energy saving costs will be implemented immediately." 
                 "{i}For all inquiries please {color=[red]} (DO NOT) {/color} ask the security guard, located at the ground floor next to the entrance."
+                jump postercheck
+            "Leave it be.": 
+                jump groundfloor_seax
 
     label door: 
-        "You hear something as you get closer towards the door."
+        "You hear something as you get closer towards the door. A large, thick board leans against the wall to the side."
         "It's voices. Thin and tinny. A light is coming through the thick layer of dust coating the frosted glass window."
         menu: 
             "Knock on the door.":
@@ -815,19 +821,49 @@ label Continue1:
         you "Uh-Delivery!"
         "The voice goes silent for a minute, then it comes back, creeping slow."
         mystery "Is it my dang beer case? Ah ordered that three weeks ago! Just leave it at the door and I'll get it. Er-Eventually."
-        you "No-it's for Mamoru."
+        you "No-it's for a Mamoru-san."
+        "No reply. A brief beat passed before he spoke again."
         mystery "The barman? He's still kicking?"
-        "The anger left his voice."
+        "The anger was gone from his voice. Now, it seems more...thoughtful?"
         mystery "Thought that old coot'd died by now. Or moved out in the night. Never saw him leave."
         "It doesn't sound like he's talking to you anymore. When he speaks again, his voice gets a little quiet."
         mystery "So whaddya need?"
         menu: 
             "Can you turn on the lights?" if triedSteps: 
                 mystery "The lights?"
+                mystery "I put a freaking tape on the switch and it still-"
+                "Thump thump Crash. Another can rolls off the table."
+                mystery "Always the forking-lights!"
+                mystery "Nevermind."
+                mystery "Look, I told everyone already to stop bothering me. Higherups aint gonna fix it if they're gonna tear down the building next week."
+                mystery "Tell you what-do something for me. Something small. From the vending machine or whatever. I ain't working for charity. Set's a bad precedence."
+                you "...Are you going to give me the credits?"
+                mystery "Like I said, bad precedence."
+                mystery "So?"
+                jump giveFood 
             "Nothing for right now.":
-                mystery "Talker, then."
-                mystery "Damn it, missed a goal for this?"
                 mystery "Well, I ain't going anywhere. Come back when you actually need something."
+                jump groundfloor_seax
+    label giveFood: 
+        mystery "Hey, you got me something?" 
+        menu: 
+            "Yeah" if Inv.checkIteminInv("Blueberry WorkBar") or Inv.checkIteminInv("Soda"): 
+                "You hear a rustling from your left." 
+                mystery "Move that plank, will ya?"
+                "To your surprise, you find a sizable round hole in the wall. It's sanded smooth and perfectly round."
+                mystery "Shove it through."
+                "You do so, and immediately the offered item slides through."
+                if checkIteminInv("Blueberry Workbar"): 
+                    mystery "A workbar? Really?"
+                    mystery "At least it's not pancake flavored. Those things taste like balsam wood."
+                    jump doorConvo_Success
+                else if checkIteminInv("Soda"): 
+                    mystery "Cheers." 
+                    jump doorConvo_Success
+            "I could do something better?" if nsfw: 
+                ##enter smexy scene here. 
+            "Nah": 
+                mystery "Vending machine's right there, unless you're too cheap to spare a few credits for an old man?"
                 jump groundfloor_seax
     label doorConvo_Success: 
         mystery "Right, the lights in the basement are off, yeah?"
@@ -852,8 +888,8 @@ label Continue1:
                 jump groundfloor_seax
             "What kind of man is he?": 
                 mystery "Quiet. Friendly."
-                mystery "Never knew him outside of work."
-                mystery "But he kept this place alive, until he just stopped opening. Thought he got too old."
+                mystery "Never knew him outside of work. I think he has some sort of room at the back where he sleeps."
+                mystery "But he kept this place alive, until he just stopped opening. Made sense at the time, he's older than I am."
                 mystery "He doesn't deserve being forgotten."
                 mystery "Look, are you going to do it or not?"
                 jump check 
@@ -963,6 +999,7 @@ label Continue1:
                 jump bigdamndescision
 
     label outsideApartment: 
+        "{i}{b}Ten minutes ago."
         "{i}A large, heavy shadow moved over the door without a sound. The dark figure is tall, having to bend over the doorframe to avoid hitting it."
         "{i}Silently, it raised a thick paw to its face to reveal an almost laughably tiny device with a screen. Every few seconds, a pulse would emenante from it's center, revealing a single red dot."
         "{i}Right now, the dot was small."
@@ -982,8 +1019,10 @@ label Continue1:
                 "Not the target, though. The shadow stays silent."
                 jump detect
             "Check Stairs.":
-                "Pulse pulse pulse pulse."
+                "Pulse-pulse-pulse-pulse."
                 "Bingo."
+
+
                 
     label EndDemo: 
         scene bridge_demo
