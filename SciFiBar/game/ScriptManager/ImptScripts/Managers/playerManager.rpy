@@ -7,7 +7,7 @@ default isMale = False
 
 ##used for female players to have penetration. 
 default hasStrapon = False 
-default favDrink = ""
+default playerdrink = ""
 
 
 ##also need inventory system, crafting system, recipes, etc. 

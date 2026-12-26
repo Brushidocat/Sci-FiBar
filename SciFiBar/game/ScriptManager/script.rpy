@@ -24,9 +24,7 @@ label start:
     "You can't even stand up without hitting the ceiling. But, at least everything's in arm's reach."
     "You even managed to afford a little sink for yourself for water. Convenient!"
     "It's time to start the day. What do you need to do first?"
-    default washface = False 
-    default brush = False 
-    default uniform = False
+
     menu newday:
         "Wash your face." if not washface:
             $ washface = True
@@ -109,7 +107,7 @@ label start:
 
     mystery "Good morning!"
 
-    default greetbunny = False 
+   
 
     menu: 
         "Good morning.":
@@ -345,7 +343,7 @@ label Continue1:
     "Though, as you're working, you hear two voices around the corner. It sounds slightly worried."
 
     "You pause, and catch the faintest glimpse of the security camera above you. Is it...staring at you?"
-    default listenin = False
+    
     menu: 
         "Listen in.":
             mystery "...Can't believe Larry's gone."
@@ -412,7 +410,7 @@ label Continue1:
     "There's a strange humming in the air. From the flourescent lights, maybe. Or the poor overworked aircon blasting above you."
 
     interviewer "Gender?"
-    default necessary = False
+    
 
     menu pronouns: 
         "Male":
@@ -518,7 +516,7 @@ label Continue1:
 
     menu: 
         "Exploring new places.": 
-            define explore = True
+            default explore = True
             "You always wanted to go on a ship and travel the universe out there."
             "Learning new cultures, seeing new sights, Blubal is such a large company that has large outreaching potential. If you played your cards right, you hoped you could see the stars."
         "Meeting new people.": 
@@ -603,8 +601,6 @@ label Continue1:
 
     "That was out of the blue."
 
-    default playerdrink = ""
-
     menu: 
         "Yeah I do!": 
             $ playerdrink = "Yes"
@@ -660,8 +656,8 @@ label Continue1:
     toby "Just-You don't have to say anything right now. I-I understand if you're busy." 
     toby "But if you want to go, wait for me at the parking lot. I'll be there." 
     "Then abruptly, he turns away."
-    default saidYes = False
-    ## if said yes, toby doesn't call you 
+    
+    ## if not said yes, toby doesn't call you 
     menu: 
         "Wait, Toby-": 
             "He stops."
@@ -703,6 +699,8 @@ label Continue1:
     "Or ever."
 
     scene warehouse2
+
+    play sound scanner
 
     "Beep beep!"
 
@@ -766,8 +764,7 @@ label Continue1:
     scene apartmentinside
 
     "The ground floor is empty, grungy, and looks like it's halfway being taken down. Tarps are covering sections of the floor."
-    default lightsout_Basement = True
-    default triedsteps = False 
+   
 
     label groundfloor_seax: 
         menu:
@@ -876,7 +873,7 @@ label Continue1:
         mystery "Before you go."
         mystery "Do this Octopus a favor, ey? Check if he's alright."
         mystery "He's a good man."
-        default nolegs = False 
+        
         menu check: 
             "It's against policy.": 
                 mystery "Feh. Policy."
@@ -938,6 +935,7 @@ label Continue1:
                     "Down, down, down you go."
                     jump basement 
             "Try your scanner.":
+                play sound scanner
                 "You look at your scanner and try to find a lightswitch function."
                 "Lightswitch Addon Not Downloaded! If you wish to acquire a new addon, please go to your nearest Blubal tech support hub and pay the minimal fee."
                 "....Yeah no."
@@ -952,21 +950,25 @@ label Continue1:
         "It's so, so quiet."
         "There's three doors, and the last one has the faint outlines of what had to have been a neon sign at one point."
         "{i}Bar M" 
-        menu: 
+        menu doors: 
             "Check the left door.": 
                 "A sign next to the door states it's B1-01"
                 "No one answers."
+                jump doors
             "Check the right door.": 
                 "B1-02."
                 "You knock on the door. Nothing."
+                jump doors
             "Check Bar M.": 
                 "The door's made of thick, heavy wood. Scratches line the edges where the door opened and closed." 
+                ## scene door is open 
                 "And...it's ajar."
                 "You blink. Was it a trick of the dark? But no, the door is definitely a little open."
                 "You can even see parts of a polished wooden floor, and the reflection of something ghostly blue behind it."
                 "It's flickering."
                 mystery "{i}Thought that old coot'd died by now. Or moved out in the night. Never saw him leave."
                 mystery "{i}Do this Octopus a favor, ey? Check if he's alright."
+                play sound scanner
                 "Your scanner beeps, and text appears across the screen."
                 "Proximity confirmed! Please leave package at location. Signature not needed for package."
                 "Warning! Do not tresspass under any circumstances. Failure to comply will result in immediate termination." 
@@ -979,13 +981,15 @@ label Continue1:
         "But going in could also cost you your job. And for what?"
         "Not to mention there's bound to be other people that can help. That security guard for one. Even if he can't get down here, maybe he can call someone who can."
         "But..."
-        default callservices = False 
+        
         menu bigdamndescision: 
             "Knock on the door.": 
                 "{i}Thock Thock Thock.{/i} The door swings slightly wider under your knuckles."
                 "..."
                 "No response."
+                jump bigdamndescision
             "Go inside.": 
+                $ wentIntoApartment = True
                 jump outsideApartment
             "Leave.": 
                 "Maybe you can go and get the security guy to check on him." 
@@ -1008,19 +1012,37 @@ label Continue1:
         menu detect: 
             "Vending Machine":
                 "Pulse...Pulse...Pulse..."
-                "No, wrong direction."
+                "No, wrong direction. Besides, those workbars were terrible."
                 jump detect
             "Check Elevator":
                 "Pulse...Pulse...Pulse..."
-                "Not even close."
+                "Not even close. Besides, that elevator was a deathtrap waiting."
                 jump detect
             "Check Door.":
-                "Tinny voices, and the light is on."
-                "Not the target, though. The shadow stays silent."
+                "Voices, and the light is on."
+                "Not the target, though. The red dot was too small still. Likely a security guard." 
+                "So the shadow stays silent, avoiding the windows and cameras. The orders had been twofold, be quick, minimal violence, and leave no witnesses."
+                "It would be easy to put a bullet through the guard's skull, right through the window."
+                "Better to leave simply leave."
                 jump detect
             "Check Stairs.":
                 "Pulse-pulse-pulse-pulse."
                 "Bingo."
+                "With barely a whisper of fabric, the shadow shoves the device back into itself, before starting towards the stairs."
+                mystery "Hey, is that you? How's the old ma-"
+                "The gun goes off without a sound. It's the thud that rumbles through the floorboards. Dull, and final."
+                "After a moment's pause, the shadow continues downwards, then pauses. There's another person in the hallway."
+                "Another witness to deal with, then." 
+                "Of course, you don't know any of this."
+                if wentIntoApartment: 
+                    jump inApartment
+                else: 
+                    jump outApartment
+    label inApartment:
+        "The bar is as desolate as a graveyard. Wooden chairs are perched on top of tables, while the countertop is a smooth black marble that catches the hint of light from the hallway."
+        ""
+    label outApartment: 
+        ""
 
 
                 
